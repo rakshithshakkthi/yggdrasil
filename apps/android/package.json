@@ -1,0 +1,23 @@
+{
+  "name": "@yggdrasil/android",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 1421 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/cli": "^7.2.0",
+    "@capacitor/core": "^7.2.0",
+    "@yggdrasil/database": "workspace:*",
+    "@yggdrasil/domain": "workspace:*",
+    "@yggdrasil/shared": "workspace:*",
+    "@yggdrasil/ui": "workspace:*",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

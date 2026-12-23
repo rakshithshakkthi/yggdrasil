@@ -1,0 +1,421 @@
+@import "tailwindcss";
+@source "../";
+
+/* ============================================================================
+ * YGGDRASIL — OBSIDIAN & ALCHEMY · FIBONACCI MINIMALIST DESIGN SYSTEM
+ * 100% locally bundled SIL Open Font License WOFF2 fonts — zero external requests
+ * Spatial & Typographic Harmony derived from the Fibonacci Sequence:
+ *   5 · 8 · 13 · 21 · 34 · 55 · 89  &  Golden Ratio (φ ≈ 1.618)
+ * ============================================================================ */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../../assets/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../../assets/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../../assets/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../../assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../../assets/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../../assets/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../../../../assets/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../../assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../../../../assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Fibonacci Spatial Rhythm (px) */
+  --fib-1: 5px;
+  --fib-2: 8px;
+  --fib-3: 13px;
+  --fib-4: 21px;
+  --fib-5: 34px;
+  --fib-6: 55px;
+  --fib-7: 89px;
+
+  /* Surface Elevation Hierarchy — Pure Neutral Obsidian (Zero Purple/Blue Cast) */
+  --surface-void: #050506;
+  --surface-obsidian: #09090b;
+  --surface-graphite: #101012;
+  --surface-charcoal: #17171a;
+  --surface-ash: #212125;
+
+  /* Single Restrained Antique Gold Accent */
+  --gold-champagne: #dfc89a;
+  --gold-antique: #c2a268;
+  --gold-muted: #846e46;
+  --bronze-dark: #4a3d26;
+
+  /* Crisp Alabaster & Neutral Ash Ink Hierarchy */
+  --ink-ivory: #f4f2ee;
+  --ink-parchment: #a6a29a;
+  --ink-pewter: #6b6862;
+  --ink-disabled: #3e3c39;
+
+  /* Restrained Monochrome-Aligned Semantic States */
+  --state-verdigris: #c2a268;
+  --state-amber: #dfc89a;
+  --state-cinnabar: #c9857e;
+
+  /* Whisper-Quiet Alpha Hairlines */
+  --border-hairline: rgba(244, 242, 238, 0.06);
+  --border-elevated: rgba(244, 242, 238, 0.10);
+  --border-alchemical: rgba(194, 162, 104, 0.22);
+
+  /* Fibonacci Corner Radii — Poised & Organic */
+  --radius-xs: 8px;
+  --radius-sm: 13px;
+  --radius-md: 21px;
+  --radius-lg: 34px;
+
+  /* Natural Physics Easing */
+  --ease-alchemy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (color: oklch(50% 0.1 80)) {
+  :root {
+    /* Pure Achromatic Obsidian Surfaces (chroma = 0) */
+    --surface-void: oklch(11.5% 0 0);
+    --surface-obsidian: oklch(14.0% 0 0);
+    --surface-graphite: oklch(17.2% 0 0);
+    --surface-charcoal: oklch(20.5% 0 0);
+    --surface-ash: oklch(24.5% 0 0);
+
+    /* Harmonized Antique Gold (hue 80) */
+    --gold-champagne: oklch(84.2% 0.056 82);
+    --gold-antique: oklch(72.5% 0.072 80);
+    --gold-muted: oklch(55.5% 0.056 78);
+    --bronze-dark: oklch(37.5% 0.040 76);
+
+    /* Crisp Warm-Alabaster Ink */
+    --ink-ivory: oklch(95.5% 0.006 84);
+    --ink-parchment: oklch(70.5% 0.008 82);
+    --ink-pewter: oklch(51.5% 0.007 80);
+    --ink-disabled: oklch(35.0% 0.005 80);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--surface-obsidian);
+  color: var(--ink-ivory);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.618;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Golden-Ratio Layout Composition (61.8% / 38.2%) */
+.fib-golden-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fib-5);
+}
+
+@media (min-width: 1024px) {
+  .fib-golden-grid {
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    gap: var(--fib-6);
+  }
+}
+
+/* Typographic Role Utilities — Unified Minimalist Sans for UI, Italic Serif Strictly for Quotations */
+.font-display {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.font-quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+.font-sans-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-telemetry {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle Velocity Lift & Scroll Reveal Transitions */
+.glass-obsidian {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 24, 28, 0.44) 0%,
+    rgba(12, 12, 15, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(244, 242, 238, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.glass-alchemical {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 25, 21, 0.46) 0%,
+    rgba(13, 13, 16, 0.58) 60%,
+    rgba(194, 162, 104, 0.06) 100%
+  );
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(194, 162, 104, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(223, 200, 154, 0.14),
+    0 16px 42px rgba(0, 0, 0, 0.46);
+}
+
+.glass-rail {
+  background: rgba(10, 10, 12, 0.54);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+}
+
+.glass-modal {
+  background: linear-gradient(
+    160deg,
+    rgba(24, 24, 28, 0.82) 0%,
+    rgba(12, 12, 15, 0.90) 100%
+  );
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(194, 162, 104, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 28px 72px rgba(0, 0, 0, 0.72);
+}
+
+.velocity-lift {
+  transition:
+    transform 280ms var(--ease-alchemy),
+    border-color 280ms var(--ease-alchemy),
+    background-color 280ms var(--ease-alchemy);
+}
+
+.velocity-lift:hover {
+  transform: translateY(-2px);
+}
+
+.fib-reveal {
+  opacity: 0;
+  transform: translate3d(0, 21px, 0) scale(0.988);
+  filter: blur(4px);
+  transition:
+    opacity 650ms var(--ease-alchemy),
+    transform 650ms var(--ease-alchemy),
+    filter 650ms var(--ease-alchemy);
+}
+
+.fib-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Fable-inspired Kinetic Word Blur-Up Reveal */
+@keyframes wordBlurUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.kinetic-word {
+  display: inline-block;
+  opacity: 0;
+  animation: wordBlurUp 720ms var(--ease-alchemy) forwards;
+}
+
+/* Subtle Chevron Micro-Nudge on Hover */
+@keyframes chevronNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.group:hover .nudge-on-hover {
+  animation: chevronNudge 900ms var(--ease-alchemy) infinite;
+}
+
+/* Cursor-Tracking Specular Gold Glass Spotlight */
+.glass-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 340ms var(--ease-alchemy);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(223, 200, 154, 0.085),
+    transparent 65%
+  );
+}
+
+.glass-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Accessible Keyboard Focus Ring */
+:focus-visible {
+  outline: 1.5px solid var(--gold-champagne);
+  outline-offset: 2px;
+}
+
+/* Subtle Obsidian Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(239, 233, 222, 0.10);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 149, 88, 0.32);
+}
+
+/* OS & User-Configured Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fib-reveal,
+  .kinetic-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+}
+
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion='reduce'] .fib-reveal,
+html[data-motion='reduce'] .kinetic-word {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+}
